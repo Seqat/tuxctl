@@ -64,7 +64,7 @@ pub(super) fn read_sysfs(device_path: &Arc<Path>, hwmon: Option<&Path>) -> GpuTe
     let fan_percent = hwmon.and_then(|hwmon| {
         let pwm = read_number(hwmon.join("pwm1"))?;
         let max = read_number(hwmon.join("pwm1_max")).unwrap_or(255.0);
-        (max > 0.0 && (0.0..=max).contains(&pwm)).then(|| pwm / max * 100.0)
+        (max > 0.0 && (0.0..=max).contains(&pwm)).then_some(pwm / max * 100.0)
     });
     GpuTelemetry {
         device_path: Arc::clone(device_path),

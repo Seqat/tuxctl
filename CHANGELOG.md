@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-12-30
+
+A maintenance release: ratatui 0.30, crossterm 0.29 and signal-hook 0.4,
+with fewer dependencies in the normal build, and `serde_json` 1.0.157 for
+three RustSec advisories. Nothing changes on screen.
+
+### Changed
+
+- ratatui 0.30, crossterm 0.29 and signal-hook 0.4. ratatui is built
+  without its default features (only crossterm, underline colors and the
+  layout cache), so a normal build pulls in 84 packages instead of 92.
+
+### Security
+
+- `serde_json` 1.0.157 (from 1.0.151) for RUSTSEC-2026-0649, -0650 and
+  -0659, and `serde`/`serde_core` 1.0.230, since `serde_core` 1.0.229 was
+  yanked. tuxctl parses JSON only from `journalctl --output=json` into
+  `Value`, and journal field names cannot take the form these advisories
+  need, so they were not reachable; `cargo-deny` fails on them all the same.
+
+### Internal
+
+- ratatui now skips control characters when it renders a span itself; the
+  sanitize tests check what it still passes through (bidi overrides) and
+  write control characters into cells directly, so `sanitize_buffer` stays
+  covered. The RUSTSEC-2024-0436 ignore for `paste` is dropped with ratatui
+  0.29.
+- A coverage job in CI, reported to Codecov.
+- Pinned GitHub Actions updated, among them `cargo-deny-action` 2.1.5 and
+  `zizmor-action` 0.9.2.
+- Clippy's `unnecessary_lazy_evaluations` (new in Rust 1.101) is fixed in the
+  GPU fan percentage.
+
 ## [0.3.4] - 2026-10-03
 
 NVIDIA GPUs on the proprietary driver now work from a release download: a new
@@ -458,7 +491,8 @@ Reliability and efficiency release. No new keys or screens.
 
 - Initial release with Overview, Processes, Services, Logs, and Network screens.
 
-[Unreleased]: https://github.com/Seqat/tuxctl/compare/v0.3.4...HEAD
+[Unreleased]: https://github.com/Seqat/tuxctl/compare/v0.3.5...HEAD
+[0.3.5]: https://github.com/Seqat/tuxctl/compare/v0.3.4...v0.3.5
 [0.3.4]: https://github.com/Seqat/tuxctl/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/Seqat/tuxctl/compare/v0.3.0...v0.3.3
 [0.3.0]: https://github.com/Seqat/tuxctl/compare/v0.2.7...v0.3.0
