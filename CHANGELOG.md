@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- `serde_json` 1.0.157 (from 1.0.151) for RUSTSEC-2026-0649, -0650 and
+  -0659, and `serde`/`serde_core` 1.0.230, since `serde_core` 1.0.229 was
+  yanked. tuxctl parses JSON only from `journalctl --output=json` into
+  `Value`, and journal field names cannot take the form these advisories
+  need, so they were not reachable; `cargo-deny` fails on them all the same.
+
 ## [0.3.4] - 2026-10-03
 
 NVIDIA GPUs on the proprietary driver now work from a release download: a new
