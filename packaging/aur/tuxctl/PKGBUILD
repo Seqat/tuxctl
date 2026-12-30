@@ -1,7 +1,7 @@
 # Maintainer: Seqat <37043095+Seqat@users.noreply.github.com>
 
 pkgname=tuxctl
-pkgver=0.3.4
+pkgver=0.3.5
 pkgrel=1
 pkgdesc='A lightweight, keyboard-first Linux TUI for system monitoring and management'
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ optdepends=('nvidia-utils: temperature and usage of NVIDIA GPUs through NVML')
 # The release profile already strips the binary, so a -debug package would be empty.
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::https://static.crates.io/crates/$pkgname/$pkgname-$pkgver.crate")
-sha256sums=('d03a3a3d1de0a479a85a311db72a8370cd65368021afcd19c7d6d62e5f9ddd75')
+sha256sums=('174dcbf157a5baf91b94991c94dec89cf082b8be4563fcaac207e3a1077d0bb8')
 
 prepare() {
   cd "$pkgname-$pkgver"
